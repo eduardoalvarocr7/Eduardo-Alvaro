@@ -1,0 +1,113 @@
+# V12 PYTHON - EDUARDO - FOTO NO PERFIL 📸
+print("A criar a tua app V12 - Foto no Perfil...")
+
+codigo = """<html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta charset="utf-8">
+<style>
+body{background:#f0f0f0;font-family:Arial;text-align:center;margin:0;transition:0.3s}
+body.escuro{background:#121212;color:white}
+body.escuro .card{background:#1e1e1e;color:white}
+body.escuro input, body.escuro select{background:#2a2a2a;color:white;border:1px solid #555}
+body.escuro .explica{background:#2a2a2a;color:#ffeb3b}
+body.escuro .verde-claro{background:#1e3a1e;color:white}
+h1{background:#1a5c2a;color:white;padding:12px;margin:0;font-size:18px}
+h2{background:#ffcc00;color:black;padding:8px;margin:0;font-size:14px}
+.card{background:white;margin:10px;padding:15px;border-radius:12px;text-align:left}
+button{background:#1a5c2a;color:white;padding:12px;border:none;border-radius:10px;font-size:16px;margin:3px}
+button.limpar{background:#cc0000} button.azul{background:#0055cc} button.wpp{background:#25D366;color:white;font-size:17px;padding:14px;width:95%}
+button.filtro{background:#0055cc} button.filtro.ativo{background:#ff9800}
+button.modo{background:#222;color:#ffeb3b;border:2px solid #ffeb3b}
+body.escuro button.modo{background:#ffeb3b;color:#222}
+button.foto{background:#ff9800;color:white;padding:8px 14px;font-size:14px;border-radius:20px}
+button.apagarUm{background:#ff1744;color:white;padding:6px 12px;font-size:13px;border-radius:20px;margin-top:6px}
+button.editar{background:#ff9800;color:white;padding:6px 12px;font-size:13px;border-radius:20px;margin-top:6px}
+input,select{padding:10px;font-size:16px;width:90%;margin:5px;border-radius:8px;border:1px solid #ccc}
+.nota{font-size:22px;font-weight:bold;padding:12px;border-radius:10px;text-align:center}
+.perfil{background:#1a5c2a;color:white;margin:10px;padding:12px;border-radius:12px}
+.explica{background:#fff9c4;padding:10px;border-radius:8px;font-size:13px}
+.badge{background:#0055cc;color:white;padding:4px 10px;border-radius:20px;font-size:12px}
+.verde{background:#00c853;color:white;padding:12px;border-radius:10px;margin:8px 0;border-left:8px solid #006400}
+.vermelho{background:#ff1744;color:white;padding:12px;border-radius:10px;margin:8px 0;border-left:8px solid #8b0000}
+.verde-claro{background:#e8f5e9;border:2px solid #00c853;padding:10px;border-radius:10px}
+.trim-titulo{background:#0055cc;color:white;padding:8px;border-radius:8px;margin-top:10px}
+#fotoPerfil{width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid #ffcc00;background:white}
+</style></head><body>
+<h1>📚 INSTITUTO POLITECNICO PRIVADO<br>KIMBANGUISTA 18 DE NOVEMBRO</h1>
+<h2>🏫 Luanda - Angola</h2>
+<div class="perfil">
+<img id="fotoPerfil" src="" style="display:none">
+<div id="emojiPerfil" style="font-size:40px">👨‍💻</div>
+<b style="font-size:20px">EDUARDO ALVARO</b><br>
+10a Classe | <span class="badge">💻 INFORMATICA</span><br>
+Media Geral: <span id="mediaGeral">--</span> | ✅ Aprovadas: <span id="totalAprov">0</span> | ❌ Reprovadas: <span id="totalReprov">0</span><br><br>
+<button class="foto" onclick="document.getElementById('inputFoto').click()">📸 MUDAR MINHA FOTO</button>
+<input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="mudarFoto(event)">
+<br><button class="modo" id="btnModo" onclick="trocarModo()">🌙 MODO ESCURO</button></div>
+<div style="background:white;padding:10px">
+<button onclick="mostrar('notas')">📊 MAC/NPP/NPT</button>
+<button onclick="mostrar('final')">🏆 MEDIA FINAL</button>
+<button onclick="mostrar('preciso')">🎯 QUANTO PRECISO?</button>
+<button onclick="mostrar('horario')">🕐 HORARIO</button></div>
+<div id="notas" class="card">
+<h3>📊 Calcular MT - V12 PYTHON 🐍📸</h3>
+<div class="explica"><b>MT = (MAC + NPP + NPT) / 3</b><br>🟢 MT 10+ VERDE APROVADO | 🔴 MT 0-9 VERMELHO REPROVADO<br><b>NOVO V12:</b> Foto tua no perfil!</div>
+<p>Disciplina:</p><select id="disc">
+<option>Lingua Portuguesa</option><option>Matematica</option><option>Ingles</option><option>Fisica</option><option>Quimica</option>
+<option>TLPI - Tecnicas e Linguagens de Programacao</option><option>SEAC - Sistemas de Exploracao e Arquitectura de Computadores</option>
+<option>TIC - Tecnologias de Informacao e Comunicacao</option><option>Empreendedorismo</option><option>Educacao Fisica</option><option>EMC - Educacao Moral e Civica</option></select>
+<p>Trimestre:</p><select id="trim"><option>1o Trimestre</option><option>2o Trimestre</option><option>3o Trimestre</option></select>
+<p>MAC:</p><input id="mac" type="number" placeholder="Ex: 15">
+<p>NPP:</p><input id="npp" type="number" placeholder="Ex: 14">
+<p>NPT:</p><input id="npt" type="number" placeholder="Ex: 16">
+<br><button onclick="calcular()">CALCULAR MT</button>
+<button class="limpar" onclick="limparTudo()">🗑️ LIMPAR TUDO</button>
+<p id="resMedia" class="nota"></p>
+<h4>📋 Meu Boletim por Trimestre:</h4>
+<button class="filtro ativo" id="btnTodos" onclick="filtrar('Todos')">📋 TODOS</button>
+<button class="filtro" id="btn1" onclick="filtrar('1o Trimestre')">1o TRIM</button>
+<button class="filtro" id="btn2" onclick="filtrar('2o Trimestre')">2o TRIM</button>
+<button class="filtro" id="btn3" onclick="filtrar('3o Trimestre')">3o TRIM</button>
+<div id="listaNotas"></div>
+<hr><h3>📱 Partilhar Boletim</h3>
+<button class="wpp" onclick="partilharWpp()">📲 PARTILHAR NO WHATSAPP</button>
+<button class="azul" onclick="copiarTexto()">📋 COPIAR TEXTO</button>
+<p id="msgCopiado" style="color:green;font-weight:bold"></p></div>
+<div id="final" class="card" style="display:none"><h3>🏆 Media Final do Ano</h3>
+<select id="discFinal"><option>Lingua Portuguesa</option><option>Matematica</option><option>Ingles</option><option>Fisica</option><option>Quimica</option><option>TLPI</option><option>SEAC</option><option>TIC</option><option>Empreendedorismo</option><option>Educacao Fisica</option><option>EMC</option></select>
+<p>MT 1o Trimestre:</p><input id="mt1" type="number"><p>MT 2o Trimestre:</p><input id="mt2" type="number"><p>MT 3o Trimestre:</p><input id="mt3" type="number">
+<br><button class="azul" onclick="calcFinal()">CALCULAR MEDIA FINAL</button><p id="resFinal" class="nota"></p>
+<button class="wpp" onclick="partilharWpp()">📲 PARTILHAR NO WHATSAPP</button></div>
+<div id="preciso" class="card" style="display:none"><h3>🎯 Quanto Preciso na NPT?</h3>
+<p>MAC:</p><input id="p1" type="number"><p>NPP:</p><input id="p2" type="number"><br><button class="azul" onclick="calcPreciso()">CALCULAR</button><p id="resPreciso" class="nota"></p></div>
+<div id="horario" class="card" style="display:none"><h3>🕐 Horario - 10a Informatica</h3>
+<p><b>Segunda:</b> Matematica - Portugues - TLPI</p><p><b>Terca:</b> Fisica - Ingles - SEAC</p><p><b>Quarta:</b> Matematica - TIC - Quimica</p><p><b>Quinta:</b> Portugues - TLPI - Ed. Fisica</p><p><b>Sexta:</b> Ingles - Matematica - Empreendedorismo</p><p>⏰ Entrada: 7h30 | Saida: 13h00</p></div>
+<script>
+let notas = JSON.parse(localStorage.getItem("notasEduardoV11") || localStorage.getItem("notasEduardoV10") || "[]");
+let filtroAtual = "Todos";
+let fotoGuardada = localStorage.getItem("fotoEduardoV12");
+if(fotoGuardada){document.getElementById("fotoPerfil").src=fotoGuardada;document.getElementById("fotoPerfil").style.display="inline";document.getElementById("emojiPerfil").style.display="none";}
+if(localStorage.getItem("modoEduardo")=="escuro"){document.body.classList.add("escuro");document.getElementById("btnModo").textContent="☀️ MODO CLARO";}
+function mudarFoto(event){let file=event.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=function(e){let img=e.target.result;document.getElementById("fotoPerfil").src=img;document.getElementById("fotoPerfil").style.display="inline";document.getElementById("emojiPerfil").style.display="none";localStorage.setItem("fotoEduardoV12",img);alert("📸 Foto mudada! Ficou top, Eduardo!");};reader.readAsDataURL(file);}
+function trocarModo(){let b=document.body;let btn=document.getElementById("btnModo");if(b.classList.contains("escuro")){b.classList.remove("escuro");btn.textContent="🌙 MODO ESCURO";localStorage.setItem("modoEduardo","claro");}else{b.classList.add("escuro");btn.textContent="☀️ MODO CLARO";localStorage.setItem("modoEduardo","escuro");}}
+function mostrar(id){["notas","final","preciso","horario"].forEach(x=>document.getElementById(x).style.display="none");document.getElementById(id).style.display="block";}
+function filtrar(f){filtroAtual=f;["btnTodos","btn1","btn2","btn3"].forEach(b=>document.getElementById(b).classList.remove("ativo"));if(f=="Todos")document.getElementById("btnTodos").classList.add("ativo");if(f=="1o Trimestre")document.getElementById("btn1").classList.add("ativo");if(f=="2o Trimestre")document.getElementById("btn2").classList.add("ativo");if(f=="3o Trimestre")document.getElementById("btn3").classList.add("ativo");atualizar();}
+function atualizar(){let html="";let soma=0;let aprov=0;let reprov=0;let lista=notas.filter(n=>filtroAtual=="Todos"||n.trim==filtroAtual);if(filtroAtual!="Todos"){let mt=lista.length?(lista.reduce((s,n)=>s+parseFloat(n.media),0)/lista.length).toFixed(1):"--";html+="<div class='trim-titulo'>📘 "+filtroAtual+" - Media deste trimestre: "+mt+" | Notas: "+lista.length+"</div>";}notas.forEach((n,i)=>{if(filtroAtual!="Todos"&&n.trim!=filtroAtual)return;let cor=n.media>=10?"verde":"vermelho";let texto=n.media>=10?"✅ APROVADO":"❌ REPROVADO";html+="<div class='"+cor+"'><b>"+n.disc+"</b> - "+n.trim+"<br>MAC "+n.mac+" + NPP "+n.npp+" + NPT "+n.npt+"<br><b>MT "+n.media+" - "+texto+"</b><br><button class='apagarUm' onclick='apagarUm("+i+")'>❌ Apagar esta</button> <button class='editar' onclick='editarNota("+i+")'>✏️ Corrigir</button></div>";soma+=parseFloat(n.media);if(n.media>=10)aprov++;else reprov++;});document.getElementById("listaNotas").innerHTML=html||"Ainda sem notas neste trimestre.";document.getElementById("mediaGeral").textContent=notas.length?(soma/notas.length).toFixed(1):"--";document.getElementById("totalAprov").textContent=aprov;document.getElementById("totalReprov").textContent=reprov;localStorage.setItem("notasEduardoV12",JSON.stringify(notas));localStorage.setItem("notasEduardoV11",JSON.stringify(notas));}
+function gerarTexto(){let media=notas.length?(notas.reduce((s,n)=>s+parseFloat(n.media),0)/notas.length).toFixed(1):"--";let txt="📚 BOLETIM - EDUARDO ALVARO\\n🏫 Kimbanguista 18 de Novembro - 10a - Informatica 💻\\n--------------------------------\\n";["1o Trimestre","2o Trimestre","3o Trimestre"].forEach(t=>{let l=notas.filter(n=>n.trim==t);if(l.length>0){txt+="\\n📘 "+t+":\\n";l.forEach(n=>{txt+=(n.media>=10?"🟢 ":"🔴 ")+n.disc+": MT "+n.media+" "+(n.media>=10?"APROVADO ✅":"REPROVADO ❌")+"\\n";});}});txt+="--------------------------------\\n📊 Media Geral: "+media+"\\nFeito na minha app PYTHON V12! 🐍📸";return txt;}
+function partilharWpp(){if(notas.length==0){alert("Eduardo, mete primeiro uma nota!");return;}window.open("https://wa.me/?text="+encodeURIComponent(gerarTexto()),"_blank");}
+function copiarTexto(){if(notas.length==0){alert("Eduardo, mete primeiro uma nota!");return;}navigator.clipboard.writeText(gerarTexto()).then(()=>{document.getElementById("msgCopiado").textContent="✅ Copiado!";});}
+function apagarUm(i){let n=notas[i];if(confirm("Apagar so "+n.disc+" - "+n.trim+"?")){notas.splice(i,1);atualizar();}}
+function editarNota(i){let n=notas[i];document.getElementById("disc").value=n.disc;document.getElementById("trim").value=n.trim;document.getElementById("mac").value=n.mac;document.getElementById("npp").value=n.npp;document.getElementById("npt").value=n.npt;notas.splice(i,1);atualizar();alert("Corrige em cima e carrega CALCULAR MT!");window.scrollTo(0,0);}
+function calcular(){let d=document.getElementById("disc").value;let t=document.getElementById("trim").value;let mac=parseFloat(document.getElementById("mac").value||0);let npp=parseFloat(document.getElementById("npp").value||0);let npt=parseFloat(document.getElementById("npt").value||0);let mt=((mac+npp+npt)/3).toFixed(1);let res=document.getElementById("resMedia");if(mt>=10){res.className="nota verde";res.innerHTML="🟢 "+d+"<br>("+mac+" + "+npp+" + "+npt+") / 3 = MT "+mt+"<br>✅ APROVADO!";}else{res.className="nota vermelho";res.innerHTML="🔴 "+d+"<br>("+mac+" + "+npp+" + "+npt+") / 3 = MT "+mt+"<br>❌ REPROVADO.";}notas.push({disc:d,trim:t,mac:mac,npp:npp,npt:npt,media:mt});atualizar();}
+function limparTudo(){if(confirm("Apagar TODAS?")){notas=[];atualizar();document.getElementById("resMedia").innerHTML="";}}
+function calcFinal(){let d=document.getElementById("discFinal").value;let a=parseFloat(document.getElementById("mt1").value||0);let b=parseFloat(document.getElementById("mt2").value||0);let c=parseFloat(document.getElementById("mt3").value||0);let mf=((a+b+c)/3).toFixed(1);let res=document.getElementById("resFinal");if(mf>=10){res.className="nota verde";res.innerHTML="🟢 "+d+" - Media Final: "+mf+"<br>🎉 PASSASTE!";}else{res.className="nota vermelho";res.innerHTML="🔴 "+d+" - Media Final: "+mf+"<br>❌ REPROVASTE.";}}
+function calcPreciso(){let mac=parseFloat(document.getElementById("p1").value||0);let npp=parseFloat(document.getElementById("p2").value||0);let precisa=(30-mac-npp).toFixed(1);let res=document.getElementById("resPreciso");if(precisa<=0){res.className="nota verde";res.textContent="🟢 Ja passaste!";}else{res.className="nota verde-claro";res.textContent="Precisas de "+precisa+" na NPT!";}}
+atualizar();
+</script></body></html>
+"""
+
+with open("escola_eduardo_v12.html", "w", encoding="utf-8") as f:
+    f.write(codigo)
+
+print("✅ V12 CRIADA COM SUCESSO!")
+print("✅ Abre: escola_eduardo_v12.html")
+print("✅ Com Chrome!")
+print("V12 PYTHON - FOTO NO PERFIL PRONTA! 📸")
